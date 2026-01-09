@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Torneo Americano · Quimey Pádel Low Cost</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --card2:#0f1630;
+      --text:#eaf0ff;
+      --muted:#a8b3d6;
+      --accent:#38bdf8;
+      --accent2:#22c55e;
+      --danger:#ef4444;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 15% 10%, rgba(56,189,248,.18), transparent 60%),
+                  radial-gradient(900px 600px at 80% 0%, rgba(34,197,94,.14), transparent 55%),
+                  radial-gradient(900px 600px at 60% 90%, rgba(239,68,68,.10), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height:1.35;
+    }
+    header{
+      padding: 26px 18px 12px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .titlebar{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    h1{margin:0; font-size: 20px; letter-spacing:.2px}
+    .subtitle{margin:6px 0 0; color: var(--muted); font-size:13px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.2);
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    main{
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px 42px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+    }
+    @media (max-width: 980px){
+      main{grid-template-columns: 1fr}
+    }
+    section{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .sec-h{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      background: rgba(0,0,0,.18);
+    }
+    .sec-h h2{margin:0; font-size: 15px}
+    .sec-h .hint{color:var(--muted); font-size:12px}
+    .sec-b{padding: 14px 16px}
+    .grid2{display:grid; grid-template-columns: 1fr 1fr; gap: 12px}
+    @media (max-width: 680px){ .grid2{grid-template-columns: 1fr} }
+    .card{
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(0,0,0,.16);
+      overflow:hidden;
+    }
+    .card .ch{
+      padding: 12px 12px 10px;
+      border-bottom: 1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      background: rgba(255,255,255,.03);
+    }
+    .card .ch b{font-size: 13px}
+    .card .ch span{color:var(--muted); font-size: 12px}
+    ul{margin: 10px 12px 12px; padding-left: 18px}
+    li{margin: 6px 0; color: var(--text)}
+    li small{color: var(--muted)}
+    .note{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px dashed rgba(56,189,248,.35);
+      background: rgba(56,189,248,.08);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    table{width:100%; border-collapse: collapse}
+    th,td{padding: 10px 8px; border-bottom:1px solid var(--line); text-align:left; font-size: 12px}
+    th{color: var(--muted); font-weight: 600}
+    .tbl-wrap{overflow:auto; border-radius: 16px; border:1px solid var(--line); background: rgba(0,0,0,.12)}
+    .mini{font-size:11px; color: var(--muted)}
+    .num{font-variant-numeric: tabular-nums}
+    .row{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    button{
+      appearance:none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 600;
+    }
+    button:hover{background: rgba(255,255,255,.10)}
+    button:active{transform: translateY(1px)}
+    button.primary{border-color: rgba(56,189,248,.35); background: rgba(56,189,248,.12)}
+    button.good{border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.12)}
+    button.bad{border-color: rgba(239,68,68,.35); background: rgba(239,68,68,.10)}
+    input[type="number"]{
+      width: 64px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      outline:none;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]:focus{border-color: rgba(56,189,248,.5)}
+    .bracket{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .match{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(0,0,0,.14);
+      overflow:hidden;
+    }
+    .match .mh{
+      padding: 10px 12px;
+      border-bottom:1px solid var(--line);
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      background: rgba(255,255,255,.03);
+    }
+    .match .mh b{font-size:12px}
+    .match .mb{padding: 10px 12px}
+    .pairline{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+    .badge{
+      display:inline-flex; align-items:center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .timer{
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .clock{
+      font-size: 26px;
+      letter-spacing: .5px;
+      font-variant-numeric: tabular-nums;
+    }
+    footer{
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px 30px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="titlebar">
+    <div>
+      <h1>Torneo Americano · Quimey Pádel Low Cost</h1>
+      <p class="subtitle">Panel técnico del torneo · grupos, clasificación, cuadro final y temporizadores por cancha.</p>
+    </div>
+    <div class="row">
+      <span class="pill">1) Fase de grupos · 2) Clasificación (1° y 2°) · 3) Cuadro final (cuartos, semis y final) · 4) Temporizadores</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div style="display:grid; gap:16px;">
+    <section id="sec1">
+      <div class="sec-h">
+        <h2>1 · Grupos & Parejas</h2>
+        <span class="hint">9 parejas · 3 grupos · 3 canchas (cada pareja juega 2 partidos de grupo) · Categoría 5ª & 5ª Alta</span>
+      </div>
+      <div class="sec-b grid2" id="groupsCards"></div>
+    </section>
+
+    <section id="sec2">
+      <div class="sec-h">
+        <h2>2 · Partidos – Fase de Grupos</h2>
+        <span class="hint">Ingresa los juegos ganados por cada pareja (sin empates). Sólo define 1° y 2° de cada grupo.</span>
+      </div>
+      <div class="sec-b" id="matchesArea">
+        <div class="note">* El grupo sólo sirve para ordenar 1° y 2° de cada grupo. El campeón se define en cuartos, semis y final.</div>
+      </div>
+    </section>
+
+    <section id="sec3">
+      <div class="sec-h">
+        <h2>3 · Clasificación & Cuadro Final</h2>
+        <span class="hint">Se actualiza automáticamente al ingresar los resultados de grupos.</span>
+      </div>
+      <div class="sec-b">
+        <div class="row" style="margin-bottom:12px;">
+          <button class="primary" id="btnRecalc" type="button">Recalcular todo</button>
+          <span class="mini">Tip: si cambias un resultado, recalcula para actualizar tablas y cuadro.</span>
+        </div>
+
+        <div class="grid2" style="align-items:start;">
+          <div>
+            <div class="mini" style="margin:2px 0 8px;">Grupo A · Tabla</div>
+            <div class="tbl-wrap"><table id="tblA"></table></div>
+          </div>
+          <div>
+            <div class="mini" style="margin:2px 0 8px;">Grupo B · Tabla</div>
+            <div class="tbl-wrap"><table id="tblB"></table></div>
+          </div>
+          <div>
+            <div class="mini" style="margin:2px 0 8px;">Grupo C · Tabla</div>
+            <div class="tbl-wrap"><table id="tblC"></table></div>
+          </div>
+          <div>
+            <div class="mini" style="margin:2px 0 8px;">Resumen clasificados</div>
+            <div class="card">
+              <div class="ch"><b>Cuartos (1° y 2° de cada grupo)</b><span class="mini">6 parejas</span></div>
+              <div class="sec-b" style="padding:12px;">
+                <div id="qualified" class="mini">A la espera de resultados…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="grid2" style="align-items:start;">
+          <div class="card">
+            <div class="ch"><b>Cuartos de final (clasificados)</b><span class="mini">Emparejamientos cruzados</span></div>
+            <div class="sec-b" style="padding:12px;">
+              <div class="bracket" id="quarters"></div>
+              <div class="note">A semifinales avanzan los 3 ganadores + el mejor perdedor (por juegos ganados y diferencia).</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ch"><b>Semifinales & Final</b><span class="mini">Se completa sólo con resultados</span></div>
+            <div class="sec-b" style="padding:12px;">
+              <div class="bracket" id="semisFinal"></div>
+              <div class="note">
+                Campeones del torneo: <span id="champion">A la espera de resultados...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <div style="display:grid; gap:16px;">
+    <section id="sec4">
+      <div class="sec-h">
+        <h2>4 · Temporizadores por Cancha</h2>
+        <span class="hint">Bloques de 25 minutos · Control desde la mesa de organización.</span>
+      </div>
+      <div class="sec-b" style="display:grid; gap:12px;">
+        <div class="match">
+          <div class="mh"><b>Cancha A</b><span class="badge">25:00</span></div>
+          <div class="mb timer">
+            <div class="clock" id="tA">25:00</div>
+            <div class="row">
+              <button class="good" type="button" data-timer="A" data-action="start">Iniciar</button>
+              <button type="button" data-timer="A" data-action="pause">Pausar</button>
+              <button class="bad" type="button" data-timer="A" data-action="reset">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="match">
+          <div class="mh"><b>Cancha B</b><span class="badge">25:00</span></div>
+          <div class="mb timer">
+            <div class="clock" id="tB">25:00</div>
+            <div class="row">
+              <button class="good" type="button" data-timer="B" data-action="start">Iniciar</button>
+              <button type="button" data-timer="B" data-action="pause">Pausar</button>
+              <button class="bad" type="button" data-timer="B" data-action="reset">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="match">
+          <div class="mh"><b>Cancha C</b><span class="badge">25:00</span></div>
+          <div class="mb timer">
+            <div class="clock" id="tC">25:00</div>
+            <div class="row">
+              <button class="good" type="button" data-timer="C" data-action="start">Iniciar</button>
+              <button type="button" data-timer="C" data-action="pause">Pausar</button>
+              <button class="bad" type="button" data-timer="C" data-action="reset">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">* Los tres temporizadores son independientes. Ideal para ir corriendo por bloques en paralelo.</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Panel técnico generado para Quimey Pádel – adaptable para futuros torneos.
+</footer>
+
+<script>
+/** =========================
+ *  CONFIG (PAREJAS NUEVAS)
+ *  ========================= */
+const PAIRS = [
+  { id:"A1", group:"A", court:"A", name:"Juan Carlos – Partner" },
+  { id:"A2", group:"A", court:"A", name:"Leonardo – Gustavo" },
+  { id:"A3", group:"A", court:"A", name:"Benja – José Luis" },
+
+  { id:"B1", group:"B", court:"B", name:"Miguel – Mati" },
+  { id:"B2", group:"B", court:"B", name:"Sam – Partner" },
+  { id:"B3", group:"B", court:"B", name:"Alejandro – Esteban" },
+
+  { id:"C1", group:"C", court:"C", name:"Fernando – @Ricardo Pádel" },
+  { id:"C2", group:"C", court:"C", name:"Juan – @Hernán Tramolao" },
+  { id:"C3", group:"C", court:"C", name:"Abraham – Pablo" },
+];
+
+/** Matches inside each group: 3 rounds (round robin) */
+const GROUP_MATCHES = [
+  { group:"A", round:1, p1:"A1", p2:"A2" },
+  { group:"A", round:2, p1:"A1", p2:"A3" },
+  { group:"A", round:3, p1:"A2", p2:"A3" },
+
+  { group:"B", round:1, p1:"B1", p2:"B2" },
+  { group:"B", round:2, p1:"B1", p2:"B3" },
+  { group:"B", round:3, p1:"B2", p2:"B3" },
+
+  { group:"C", round:1, p1:"C1", p2:"C2" },
+  { group:"C", round:2, p1:"C1", p2:"C3" },
+  { group:"C", round:3, p1:"C2", p2:"C3" },
+];
+
+const byId = (id)=>document.getElementById(id);
+const pairById = Object.fromEntries(PAIRS.map(p=>[p.id,p]));
+const groups = ["A","B","C"];
+
+function esc(s){
+  return (s??"").toString()
+    .replaceAll("&","&amp;").replaceAll("<","&lt;")
+    .replaceAll(">","&gt;").replaceAll('"',"&quot;")
+    .replaceAll("'","&#39;");
+}
+
+function renderGroups(){
+  const wrap = byId("groupsCards");
+  wrap.innerHTML = groups.map(g=>{
+    const court = (g==="A"?"A":(g==="B"?"B":"C"));
+    const list = PAIRS.filter(p=>p.group===g);
+    return `
+      <div class="card">
+        <div class="ch">
+          <b>Grupo ${g}</b>
+          <span>Cancha ${court}</span>
+        </div>
+        <ul>
+          ${list.map(p=>`<li>${esc(p.name)} <small>${p.id}</small></li>`).join("")}
+        </ul>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderMatches(){
+  const area = byId("matchesArea");
+  const blocks = groups.map(g=>{
+    const court = (g==="A"?"A":(g==="B"?"B":"C"));
+    const rows = GROUP_MATCHES.filter(m=>m.group===g).map(m=>{
+      const key = `${m.group}-${m.round}`;
+      return `
+        <tr>
+          <td class="num">Ronda ${m.round}</td>
+          <td>${esc(pairById[m.p1].name)}</td>
+          <td><input type="number" min="0" step="1" inputmode="numeric" data-match="${key}" data-side="1" aria-label="Juegos ${pairById[m.p1].name}"/></td>
+          <td><input type="number" min="0" step="1" inputmode="numeric" data-match="${key}" data-side="2" aria-label="Juegos ${pairById[m.p2].name}"/></td>
+          <td>${esc(pairById[m.p2].name)}</td>
+        </tr>
+      `;
+    }).join("");
+    return `
+      <div class="card" style="margin-bottom:12px;">
+        <div class="ch">
+          <b>Grupo ${g} · Cancha ${court}</b>
+          <span class="mini">Partidos (3 rondas)</span>
+        </div>
+        <div class="sec-b" style="padding:12px;">
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Partido</th>
+                  <th>Pareja 1</th>
+                  <th class="num">G1</th>
+                  <th class="num">G2</th>
+                  <th>Pareja 2</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+  area.insertAdjacentHTML("afterbegin", blocks);
+}
+
+function emptyStats(){
+  const base = {};
+  for (const p of PAIRS){
+    base[p.id] = { id:p.id, name:p.name, group:p.group, PJ:0, PG:0, PP:0, GF:0, GC:0, Dif:0 };
+  }
+  return base;
+}
+
+function readInputs(){
+  const map = new Map();
+  const inputs = [...document.querySelectorAll('input[data-match]')];
+  for (const inp of inputs){
+    const key = inp.dataset.match;
+    if (!map.has(key)) map.set(key, {g1:null,g2:null});
+    const obj = map.get(key);
+    const val = inp.value.trim()==="" ? null : Number(inp.value);
+    if (inp.dataset.side==="1") obj.g1 = val;
+    else obj.g2 = val;
+  }
+  return map;
+}
+
+function computeGroupTables(){
+  const stats = emptyStats();
+  const results = readInputs();
+
+  for (const m of GROUP_MATCHES){
+    const key = `${m.group}-${m.round}`;
+    const r = results.get(key) || {g1:null,g2:null};
+    const g1 = r.g1, g2 = r.g2;
+    if (g1===null || g2===null) continue;
+    if (g1===g2) continue;
+
+    const s1 = stats[m.p1], s2 = stats[m.p2];
+    s1.PJ++; s2.PJ++;
+    s1.GF += g1; s1.GC += g2;
+    s2.GF += g2; s2.GC += g1;
+
+    if (g1>g2){ s1.PG++; s2.PP++; }
+    else { s2.PG++; s1.PP++; }
+  }
+
+  for (const id in stats){
+    stats[id].Dif = stats[id].GF - stats[id].GC;
+  }
+
+  const perGroup = {};
+  for (const g of groups){
+    perGroup[g] = Object.values(stats)
+      .filter(s=>s.group===g)
+      .sort((a,b)=>
+        (b.PG-a.PG) ||
+        (b.Dif-a.Dif) ||
+        (b.GF-a.GF) ||
+        a.name.localeCompare(b.name,'es')
+      );
+  }
+  return perGroup;
+}
+
+function renderTable(elId, rows){
+  const el = byId(elId);
+  el.innerHTML = `
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Pareja</th>
+        <th class="num">PJ</th>
+        <th class="num">PG</th>
+        <th class="num">PP</th>
+        <th class="num">GF</th>
+        <th class="num">GC</th>
+        <th class="num">Dif</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rows.map((r,i)=>`
+        <tr>
+          <td class="num">${i+1}</td>
+          <td>${esc(r.name)}</td>
+          <td class="num">${r.PJ}</td>
+          <td class="num">${r.PG}</td>
+          <td class="num">${r.PP}</td>
+          <td class="num">${r.GF}</td>
+          <td class="num">${r.GC}</td>
+          <td class="num">${r.Dif}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+}
+
+function buildQuarterMatches(standings){
+  const first = (g)=>standings[g][0] || null;
+  const second = (g)=>standings[g][1] || null;
+
+  return [
+    { id:"Q1", label:"Cuartos 1", a:{tag:"1° Grupo A", team:first("A")}, b:{tag:"2° Grupo C", team:second("C")} },
+    { id:"Q2", label:"Cuartos 2", a:{tag:"1° Grupo B", team:first("B")}, b:{tag:"2° Grupo A", team:second("A")} },
+    { id:"Q3", label:"Cuartos 3", a:{tag:"1° Grupo C", team:first("C")}, b:{tag:"2° Grupo B", team:second("B")} },
+  ];
+}
+
+function renderBracket(){
+  const standings = computeGroupTables();
+  renderTable("tblA", standings.A);
+  renderTable("tblB", standings.B);
+  renderTable("tblC", standings.C);
+
+  const q = buildQuarterMatches(standings);
+
+  const qual = [];
+  for (const g of groups){
+    const f = standings[g][0], s = standings[g][1];
+    if (f) qual.push(`1° ${g}: <b>${esc(f.name)}</b>`);
+    if (s) qual.push(`2° ${g}: <b>${esc(s.name)}</b>`);
+  }
+  byId("qualified").innerHTML = qual.length ? qual.join("<br>") : "A la espera de resultados…";
+
+  const qWrap = byId("quarters");
+  qWrap.innerHTML = q.map(m=>`
+      <div class="match">
+        <div class="mh"><b>${m.label}</b><span class="badge">${m.a.tag} vs ${m.b.tag}</span></div>
+        <div class="mb">
+          <div class="pairline"><span>${m.a.team ? esc(m.a.team.name) : "<span class='mini'>Por definir…</span>"}</span>
+            <input type="number" min="0" step="1" inputmode="numeric" data-ko="${m.id}" data-side="1" aria-label="Juegos ${m.label} equipo A"/>
+          </div>
+          <div style="height:8px"></div>
+          <div class="pairline"><span>${m.b.team ? esc(m.b.team.name) : "<span class='mini'>Por definir…</span>"}</span>
+            <input type="number" min="0" step="1" inputmode="numeric" data-ko="${m.id}" data-side="2" aria-label="Juegos ${m.label} equipo B"/>
+          </div>
+          <div class="mini" style="margin-top:8px;">Ganador y perdedor se calculan al ingresar ambos resultados (sin empate).</div>
+        </div>
+      </div>
+  `).join("");
+
+  renderSemisFinal(q);
+}
+
+function readKO(){
+  const inputs = [...document.querySelectorAll('input[data-ko]')];
+  const map = new Map();
+  for (const inp of inputs){
+    const id = inp.dataset.ko;
+    if (!map.has(id)) map.set(id, {a:null,b:null});
+    const obj = map.get(id);
+    const val = inp.value.trim()==="" ? null : Number(inp.value);
+    if (inp.dataset.side==="1") obj.a = val; else obj.b = val;
+  }
+  return map;
+}
+
+function renderSemisFinal(qMatches){
+  const ko = readKO();
+
+  const outcomes = qMatches.map(m=>{
+    const r = ko.get(m.id) || {a:null,b:null};
+    const a = r.a, b = r.b;
+    if (a===null || b===null || a===b) return { id:m.id, winner:null, loser:null, wScore:null, lScore:null, dif:null };
+    const aTeam = m.a.team, bTeam = m.b.team;
+    if (!aTeam || !bTeam) return { id:m.id, winner:null, loser:null, wScore:null, lScore:null, dif:null };
+
+    if (a>b) return { id:m.id, winner:aTeam, loser:bTeam, wScore:a, lScore:b, dif:a-b };
+    return { id:m.id, winner:bTeam, loser:aTeam, wScore:b, lScore:a, dif:b-a };
+  });
+
+  const winners = outcomes.filter(o=>o.winner);
+  const losers  = outcomes.filter(o=>o.loser);
+
+  let bestLoser = null;
+  if (losers.length){
+    bestLoser = losers.slice().sort((x,y)=>
+      (y.lScore-x.lScore) ||
+      (x.dif-y.dif) ||
+      x.loser.name.localeCompare(y.loser.name,'es')
+    )[0];
+  }
+
+  const semi1A = winners[0]?.winner || null;
+  const semi1B = winners[1]?.winner || null;
+  const semi2A = winners[2]?.winner || null;
+  const semi2B = bestLoser?.loser || null;
+
+  const sfWrap = byId("semisFinal");
+  sfWrap.innerHTML = `
+    <div class="match">
+      <div class="mh"><b>Semifinal 1</b><span class="badge">Ganador Cuartos 1 vs Ganador Cuartos 2</span></div>
+      <div class="mb">
+        <div class="pairline"><span>${semi1A ? esc(semi1A.name) : "<span class='mini'>Por definir…</span>"}</span><input type="number" min="0" step="1" inputmode="numeric" data-sf="SF1" data-side="1"></div>
+        <div style="height:8px"></div>
+        <div class="pairline"><span>${semi1B ? esc(semi1B.name) : "<span class='mini'>Por definir…</span>"}</span><input type="number" min="0" step="1" inputmode="numeric" data-sf="SF1" data-side="2"></div>
+      </div>
+    </div>
+
+    <div class="match">
+      <div class="mh"><b>Semifinal 2</b><span class="badge">Ganador Cuartos 3 vs Mejor perdedor</span></div>
+      <div class="mb">
+        <div class="pairline"><span>${semi2A ? esc(semi2A.name) : "<span class='mini'>Por definir…</span>"}</span><input type="number" min="0" step="1" inputmode="numeric" data-sf="SF2" data-side="1"></div>
+        <div style="height:8px"></div>
+        <div class="pairline"><span>${semi2B ? esc(semi2B.name) : "<span class='mini'>Por definir…</span>"}</span><input type="number" min="0" step="1" inputmode="numeric" data-sf="SF2" data-side="2"></div>
+        <div class="mini" style="margin-top:8px;">Mejor perdedor se define con los resultados de cuartos.</div>
+      </div>
+    </div>
+
+    <div class="match">
+      <div class="mh"><b>Final</b><span class="badge">Ganador Semi 1 vs Ganador Semi 2</span></div>
+      <div class="mb">
+        <div class="pairline"><span id="finalA"><span class="mini">Por definir…</span></span><input type="number" min="0" step="1" inputmode="numeric" data-final="F" data-side="1"></div>
+        <div style="height:8px"></div>
+        <div class="pairline"><span id="finalB"><span class="mini">Por definir…</span></span><input type="number" min="0" step="1" inputmode="numeric" data-final="F" data-side="2"></div>
+      </div>
+    </div>
+
+    <div class="mini">
+      ${bestLoser ? `Mejor perdedor: <b>${esc(bestLoser.loser.name)}</b> (juegos: ${bestLoser.lScore}, dif: -${bestLoser.dif})` : "Mejor perdedor: a la espera de resultados…"}
+    </div>
+  `;
+
+  hookFinalLogic({semi1A, semi1B, semi2A, semi2B});
+}
+
+function hookFinalLogic(teams){
+  function computeWinnerFromInputs(selector, aTeam, bTeam){
+    const a = document.querySelector(`${selector}[data-side="1"]`)?.value?.trim();
+    const b = document.querySelector(`${selector}[data-side="2"]`)?.value?.trim();
+    const av = (a===""||a==null) ? null : Number(a);
+    const bv = (b===""||b==null) ? null : Number(b);
+    if (av===null || bv===null || av===bv) return null;
+    return av>bv ? aTeam : bTeam;
+  }
+
+  const sf1Inputs = [...document.querySelectorAll('input[data-sf="SF1"]')];
+  const sf2Inputs = [...document.querySelectorAll('input[data-sf="SF2"]')];
+  const finalInputs = [...document.querySelectorAll('input[data-final="F"]')];
+
+  const update = ()=>{
+    const w1 = (teams.semi1A && teams.semi1B) ? computeWinnerFromInputs('input[data-sf="SF1"]', teams.semi1A, teams.semi1B) : null;
+    const w2 = (teams.semi2A && teams.semi2B) ? computeWinnerFromInputs('input[data-sf="SF2"]', teams.semi2A, teams.semi2B) : null;
+
+    byId("finalA").innerHTML = w1 ? esc(w1.name) : "<span class='mini'>Ganador Semi 1</span>";
+    byId("finalB").innerHTML = w2 ? esc(w2.name) : "<span class='mini'>Ganador Semi 2</span>";
+
+    const champ = (w1 && w2) ? computeWinnerFromInputs('input[data-final="F"]', w1, w2) : null;
+    byId("champion").textContent = champ ? champ.name : "A la espera de resultados...";
+  };
+
+  [...sf1Inputs, ...sf2Inputs, ...finalInputs].forEach(inp=>inp.addEventListener("input", update));
+  update();
+}
+
+/** ========= Timers (25:00 each) ========= */
+const timers = {
+  A: { total: 25*60, left: 25*60, running:false, iv:null, el: byId("tA") },
+  B: { total: 25*60, left: 25*60, running:false, iv:null, el: byId("tB") },
+  C: { total: 25*60, left: 25*60, running:false, iv:null, el: byId("tC") },
+};
+
+function fmt(sec){
+  const m = Math.floor(sec/60);
+  const s = sec%60;
+  return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function paintTimer(k){ timers[k].el.textContent = fmt(Math.max(0,timers[k].left)); }
+function startTimer(k){
+  const t = timers[k];
+  if (t.running) return;
+  t.running = true;
+  t.iv = setInterval(()=>{
+    t.left--;
+    paintTimer(k);
+    if (t.left<=0){
+      pauseTimer(k);
+      t.left = 0;
+      paintTimer(k);
+    }
+  }, 1000);
+}
+function pauseTimer(k){
+  const t = timers[k];
+  t.running = false;
+  if (t.iv){ clearInterval(t.iv); t.iv=null; }
+}
+function resetTimer(k){
+  pauseTimer(k);
+  timers[k].left = timers[k].total;
+  paintTimer(k);
+}
+
+document.addEventListener("click",(e)=>{
+  const btn = e.target.closest("button[data-timer]");
+  if (!btn) return;
+  const k = btn.dataset.timer;
+  const action = btn.dataset.action;
+  if (action==="start") startTimer(k);
+  if (action==="pause") pauseTimer(k);
+  if (action==="reset") resetTimer(k);
+});
+
+byId("btnRecalc").addEventListener("click", renderBracket);
+
+document.addEventListener("input", (e)=>{
+  if (e.target.matches('input[data-match]')) {
+    window.clearTimeout(window.__rc);
+    window.__rc = window.setTimeout(renderBracket, 250);
+  }
+});
+
+renderGroups();
+renderMatches();
+renderBracket();
+for (const k of ["A","B","C"]) paintTimer(k);
+</script>
+</body>
+</html>
